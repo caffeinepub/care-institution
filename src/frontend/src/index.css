@@ -1,0 +1,144 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* CARE Institution — Saffron & Blue theme */
+    --background: 0.98 0.008 75;
+    --foreground: 0.18 0.025 50;
+
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.025 50;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.025 50;
+
+    --primary: 0.62 0.195 48;
+    --primary-foreground: 1 0 0;
+
+    --secondary: 0.3 0.12 255;
+    --secondary-foreground: 1 0 0;
+
+    --muted: 0.94 0.01 75;
+    --muted-foreground: 0.5 0.04 55;
+
+    --accent: 0.78 0.16 85;
+    --accent-foreground: 0.18 0.025 50;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 1 0 0;
+
+    --border: 0.88 0.015 75;
+    --input: 0.88 0.015 75;
+    --ring: 0.62 0.195 48;
+
+    --radius: 0.75rem;
+
+    --chart-1: 0.62 0.195 48;
+    --chart-2: 0.3 0.12 255;
+    --chart-3: 0.78 0.16 85;
+    --chart-4: 0.55 0.17 150;
+    --chart-5: 0.55 0.22 25;
+
+    --sidebar: 0.96 0.012 75;
+    --sidebar-foreground: 0.18 0.025 50;
+    --sidebar-primary: 0.62 0.195 48;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.94 0.01 75;
+    --sidebar-accent-foreground: 0.18 0.025 50;
+    --sidebar-border: 0.88 0.015 75;
+    --sidebar-ring: 0.62 0.195 48;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .mobile-container {
+    @apply max-w-[430px] mx-auto min-h-screen relative;
+    box-shadow: 0 0 60px oklch(0 0 0 / 0.12);
+  }
+
+  .bottom-nav-safe {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 4rem);
+  }
+
+  .subject-card-orange {
+    background: linear-gradient(
+      135deg,
+      oklch(0.62 0.195 48),
+      oklch(0.55 0.18 38)
+    );
+  }
+  .subject-card-blue {
+    background: linear-gradient(
+      135deg,
+      oklch(0.38 0.14 255),
+      oklch(0.32 0.12 265)
+    );
+  }
+  .subject-card-green {
+    background: linear-gradient(
+      135deg,
+      oklch(0.52 0.15 150),
+      oklch(0.45 0.14 160)
+    );
+  }
+  .subject-card-purple {
+    background: linear-gradient(
+      135deg,
+      oklch(0.48 0.18 295),
+      oklch(0.42 0.16 305)
+    );
+  }
+  .subject-card-red {
+    background: linear-gradient(135deg, oklch(0.55 0.22 25), oklch(0.48 0.2 18));
+  }
+  .subject-card-teal {
+    background: linear-gradient(
+      135deg,
+      oklch(0.52 0.14 195),
+      oklch(0.45 0.13 205)
+    );
+  }
+  .subject-card-yellow {
+    background: linear-gradient(
+      135deg,
+      oklch(0.72 0.17 85),
+      oklch(0.65 0.16 75)
+    );
+  }
+
+  .glass-card {
+    backdrop-filter: blur(12px);
+    background: oklch(1 0 0 / 0.85);
+    border: 1px solid oklch(1 0 0 / 0.4);
+  }
+}
